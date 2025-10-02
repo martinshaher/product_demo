@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>كريم تفتيح البشرة - Diorah Belleza</title>
+<style>
+  body {
+    font-family: 'Tajawal', sans-serif;
+    background-color: #fff;
+    margin: 0;
+    padding: 0;
+    color: #333;
+  }
+  .container {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 20px;
+    display: flex;
+    gap: 50px;
+    flex-wrap: wrap;
+  }
+  .images {
+    flex: 1 1 450px;
+  }
+  .main-image {
+    width: 100%;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  }
+  .thumbnails {
+    margin-top: 15px;
+    display: flex;
+    gap: 15px;
+  }
+  .thumbnails img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 10px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: border-color 0.3s ease;
+  }
+  .thumbnails img.active,
+  .thumbnails img:hover {
+    border-color: #d6336c;
+  }
+  .details {
+    flex: 1 1 450px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .title {
+    font-size: 32px;
+    font-weight: 700;
+    color: #d6336c;
+    margin-bottom: 15px;
+  }
+  .price {
+    font-size: 28px;
+    font-weight: 600;
+    color: #222;
+    margin-bottom: 20px;
+  }
+  .description {
+    font-size: 17px;
+    line-height: 1.6;
+    color: #555;
+    margin-bottom: 30px;
+  }
+  .options label {
+    font-weight: 600;
+    display: block;
+    margin-bottom: 8px;
+  }
+  select {
+    width: 100%;
+    padding: 12px 15px;
+    font-size: 16px;
+    border-radius: 8px;
+    border: 1.5px solid #ccc;
+    outline: none;
+    margin-bottom: 30px;
+    transition: border-color 0.3s ease;
+  }
+  select:focus {
+    border-color: #d6336c;
+  }
+  .buy-btn {
+    background-color: #d6336c;
+    color: white;
+    border: none;
+    padding: 18px 0;
+    font-size: 22px;
+    font-weight: 700;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    width: 100%;
+  }
+  .buy-btn:hover {
+    background-color: #a5274a;
+  }
+  @media (max-width: 900px) {
+    .container {
+      flex-direction: column;
+      padding: 20px;
+    }
+    .images, .details {
+      flex: 1 1 100%;
+    }
+    .thumbnails {
+      justify-content: center;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="images">
+    <img id="mainImage" class="main-image" src="41MTmq1F-fL._AC_.jpg" alt="كريم تفتيح البشرة" />
+    <div class="thumbnails">
+      <img src="31IZGT4XcsL._AC_.jpg" alt="كريم تفتيح البشرة" class="active" />
+      <img src="711imoc-yfL._AC_SL1280_.jpg" alt="كريم تفتيح البشرة من الجانب" />
+      <img src="71YHHYf88RL._AC_SL1500_.jpg" alt="كريم تفتيح البشرة العبوة" />
+    </div>
+  </div>
+  <div class="details">
+    <h1 class="title">كريم تفتيح البشرة وترطيبها</h1>
+    <div class="price">120 ريال سعودي</div>
+    <p class="description">
+      كريم طبيعي فعال لتفتيح البشرة وترطيبها بعمق، يحتوي على مكونات طبيعية تساعد في توحيد لون البشرة وتحسين ملمسها.  
+      مناسب لجميع أنواع البشرة ويعطي نتائج ملحوظة مع الاستخدام المنتظم.
+    </p>
+    <div class="options">
+      <label for="size">حجم العبوة</label>
+      <select id="size" name="size">
+        <option value="50ml">50 مل</option>
+        <option value="100ml">100 مل</option>
+      </select>
+    </div>
+    <button class="buy-btn">أضف إلى السلة</button>
+  </div>
+</div>
+
+<script>
+  // تغيير الصورة الرئيسية عند الضغط على الصور المصغرة
+  const mainImage = document.getElementById('mainImage');
+  const thumbnails = document.querySelectorAll('.thumbnails img');
+
+  thumbnails.forEach(img => {
+    img.addEventListener('click', () => {
+      thumbnails.forEach(i => i.classList.remove('active'));
+      img.classList.add('active');
+      mainImage.src = img.src;
+      mainImage.alt = img.alt;
+    });
+  });
+</script>
+
+</body>
+</html>
